@@ -1,6 +1,6 @@
 {
-  "name": "勇者鬥惡龍 I - 復刻版",
-  "description": "專為致敬 1986 年紅白機傳奇始祖《勇者鬥惡龍 1》所打造的 HTML5 復刻版 RPG 遊戲。探索亞雷夫加爾德大陸、經典回合制指令戰鬥、學習咒文並擊敗龍王！",
+  "name": "晨星勇者傳 (Morningstar Saga)",
+  "description": "原創 8-bit 復古風回合制 RPG《晨星勇者傳》。探索晨星大陸、指令式戰鬥、升級學咒文，取回星鑄之劍，打倒黑曜要塞的灰燼魔君。",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

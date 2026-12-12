@@ -113,7 +113,7 @@ export class PixelRenderer {
         ctx.fill();
         break;
 
-      case 3: // Radatome Castle (拉達托姆城)
+      case 3: // Dawnhold Castle (晨曦城)
         ctx.fillStyle = '#22c55e'; // Grass base
         ctx.fillRect(px, py, s, s);
         // Castle stone base
@@ -131,7 +131,7 @@ export class PixelRenderer {
         ctx.fillRect(px + 14, py + 10, 4, 4);
         break;
 
-      case 4: // Dragonlord Castle (龍王城)
+      case 4: // Obsidian Keep (黑曜要塞)
         ctx.fillStyle = '#4c0519';
         ctx.fillRect(px, py, s, s);
         // Dark demonic fortress
@@ -149,7 +149,7 @@ export class PixelRenderer {
         ctx.fillRect(px + 22, py + 12, 3, 3);
         break;
 
-      case 5: // Cave of Erdrick (羅德洞窟)
+      case 5: // Starforge Cave (星鑄洞窟)
         ctx.fillStyle = '#475569';
         ctx.fillRect(px, py, s, s);
         // Cave entrance
@@ -217,10 +217,10 @@ export class PixelRenderer {
     ctx.fillStyle = '#fbbf24'; // Blonde hair / gold band
     ctx.fillRect(cx - 5, cy - 11, 10, 4);
 
-    // Horns / Helmet crest
-    ctx.fillStyle = '#e2e8f0'; // Silver horned helm
-    ctx.fillRect(cx - 6, cy - 10, 2, 3);
-    ctx.fillRect(cx + 4, cy - 10, 2, 3);
+    // Red feather plume on the headband
+    ctx.fillStyle = '#dc2626';
+    ctx.fillRect(cx + 3, cy - 14, 3, 5);
+    ctx.fillRect(cx + 5, cy - 16, 2, 3);
 
     // Face skin
     ctx.fillStyle = '#fed7aa';
@@ -249,7 +249,7 @@ export class PixelRenderer {
       ctx.fillRect(cx + 6, cy - 1, 3, 7);
     }
 
-    // Sword (Golden if Loto Sword, Steel otherwise)
+    // Sword (golden once the Starforged Blade is found)
     ctx.fillStyle = hero.hasLotoSword ? '#fbbf24' : '#e2e8f0';
     if (hero.direction === 'left') {
       ctx.fillRect(cx - 9, cy - 6, 2, 9);
@@ -318,51 +318,58 @@ export class PixelRenderer {
     switch (monster.sprite) {
       case 'slime':
       case 'red_slime': {
+        // Mossling / Emberling: a small hopping pebble critter
         const isRed = monster.sprite === 'red_slime';
-        const bodyColor = isRed ? '#ef4444' : '#38bdf8';
-        const darkColor = isRed ? '#b91c1c' : '#0284c7';
-        const r = 42;
+        const rock = isRed ? '#57534e' : '#78716c';
+        const rockDark = isRed ? '#292524' : '#57534e';
 
-        // Slime body teardrop shape
-        ctx.fillStyle = bodyColor;
-        ctx.beginPath();
-        ctx.moveTo(cx, cy - r - 12); // Teardrop tip
-        ctx.bezierCurveTo(cx + r * 1.1, cy - 8, cx + r, cy + r - 4, cx, cy + r);
-        ctx.bezierCurveTo(cx - r, cy + r - 4, cx - r * 1.1, cy - 8, cx, cy - r - 12);
-        ctx.closePath();
-        ctx.fill();
+        // Lumpy pebble body (blocky pixel silhouette)
+        ctx.fillStyle = rockDark;
+        ctx.fillRect(cx - 40, cy - 10, 80, 46);
+        ctx.fillRect(cx - 32, cy - 26, 64, 16);
+        ctx.fillStyle = rock;
+        ctx.fillRect(cx - 36, cy - 6, 72, 36);
+        ctx.fillRect(cx - 28, cy - 22, 56, 16);
+        // Pebble speckles
+        ctx.fillStyle = rockDark;
+        ctx.fillRect(cx - 24, cy + 18, 4, 4);
+        ctx.fillRect(cx + 20, cy + 10, 4, 4);
+        ctx.fillRect(cx + 6, cy + 24, 3, 3);
 
-        // Shading on bottom
-        ctx.fillStyle = darkColor;
-        ctx.beginPath();
-        ctx.ellipse(cx, cy + r - 8, r * 0.75, 8, 0, 0, Math.PI * 2);
-        ctx.fill();
+        if (isRed) {
+          // Glowing magma cracks
+          ctx.fillStyle = '#f97316';
+          ctx.fillRect(cx - 30, cy + 4, 12, 3);
+          ctx.fillRect(cx - 20, cy + 4, 3, 14);
+          ctx.fillRect(cx + 16, cy - 16, 3, 16);
+          ctx.fillRect(cx + 16, cy - 2, 12, 3);
+          ctx.fillStyle = '#fbbf24';
+          ctx.fillRect(cx - 4, cy - 40, 4, 4);
+          ctx.fillRect(cx + 10, cy - 48, 3, 3);
+        } else {
+          // Moss cap and a two-leaf sprout
+          ctx.fillStyle = '#4d7c0f';
+          ctx.fillRect(cx - 28, cy - 28, 56, 8);
+          ctx.fillRect(cx - 34, cy - 22, 10, 8);
+          ctx.fillRect(cx + 18, cy - 22, 14, 6);
+          ctx.fillStyle = '#65a30d';
+          ctx.fillRect(cx - 2, cy - 42, 4, 14);
+          ctx.fillRect(cx - 14, cy - 46, 12, 6);
+          ctx.fillRect(cx + 2, cy - 50, 12, 6);
+        }
 
-        // White glossy highlight
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.ellipse(cx - 16, cy - 16, 7, 12, -0.4, 0, Math.PI * 2);
-        ctx.fill();
+        // Two little glinting eyes
+        ctx.fillStyle = isRed ? '#fde047' : '#f5f5f4';
+        ctx.fillRect(cx - 16, cy + 2, 8, 8);
+        ctx.fillRect(cx + 8, cy + 2, 8, 8);
+        ctx.fillStyle = '#0c0a09';
+        ctx.fillRect(cx - 13, cy + 5, 4, 4);
+        ctx.fillRect(cx + 11, cy + 5, 4, 4);
 
-        // Cute Big Round Eyes
-        ctx.fillStyle = '#000000';
-        ctx.beginPath();
-        ctx.arc(cx - 14, cy + 2, 7, 0, Math.PI * 2);
-        ctx.arc(cx + 14, cy + 2, 7, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(cx - 16, cy, 3, 0, Math.PI * 2);
-        ctx.arc(cx + 12, cy, 3, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Smiling mouth
-        ctx.strokeStyle = '#000000';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.arc(cx, cy + 16, 10, 0.15 * Math.PI, 0.85 * Math.PI, false);
-        ctx.stroke();
+        // Stubby feet
+        ctx.fillStyle = rockDark;
+        ctx.fillRect(cx - 28, cy + 36, 14, 6);
+        ctx.fillRect(cx + 14, cy + 36, 14, 6);
         break;
       }
 
@@ -497,54 +504,54 @@ export class PixelRenderer {
 
       case 'boss':
       case 'boss_true': {
-        // Dragonlord (龍王)
-        // Robed wizard archmage form with sinister draconic features
-        ctx.fillStyle = '#4a044e'; // Deep royal purple robe
+        // Ashen Tyrant (灰燼魔君): an armored figure of cooled lava with a crown of flame
+        // Cracked obsidian armor
+        ctx.fillStyle = '#292524';
+        ctx.fillRect(cx - 40, cy - 20, 80, 66);
+        ctx.fillStyle = '#44403c';
+        ctx.fillRect(cx - 52, cy - 24, 22, 20);
+        ctx.fillRect(cx + 30, cy - 24, 22, 20);
+        // Glowing lava cracks
+        ctx.fillStyle = '#f97316';
+        ctx.fillRect(cx - 30, cy - 6, 4, 22);
+        ctx.fillRect(cx - 26, cy + 14, 14, 4);
+        ctx.fillRect(cx + 12, cy - 12, 4, 30);
+        ctx.fillRect(cx + 16, cy + 18, 12, 4);
+        ctx.fillRect(cx - 4, cy + 30, 4, 14);
+
+        // Head: smooth obsidian helm with a single visor slit
+        ctx.fillStyle = '#1c1917';
+        ctx.fillRect(cx - 18, cy - 52, 36, 32);
+        ctx.fillStyle = '#fde047';
+        ctx.fillRect(cx - 12, cy - 40, 24, 4);
+
+        // Crown of flame
+        ctx.fillStyle = '#ea580c';
         ctx.beginPath();
-        ctx.moveTo(cx, cy - 50);
-        ctx.lineTo(cx + 55, cy + 46);
-        ctx.lineTo(cx - 55, cy + 46);
+        ctx.moveTo(cx - 20, cy - 52);
+        ctx.lineTo(cx - 14, cy - 74);
+        ctx.lineTo(cx - 6, cy - 58);
+        ctx.lineTo(cx, cy - 82);
+        ctx.lineTo(cx + 6, cy - 58);
+        ctx.lineTo(cx + 14, cy - 74);
+        ctx.lineTo(cx + 20, cy - 52);
         ctx.closePath();
         ctx.fill();
-
-        // Dragonlord golden cape collar
-        ctx.fillStyle = '#f59e0b';
-        ctx.fillRect(cx - 30, cy - 25, 60, 8);
-
-        // Head / Mask
-        ctx.fillStyle = '#1e1b4b';
-        ctx.fillRect(cx - 20, cy - 55, 40, 32);
-
-        // Golden demon crown / horns
         ctx.fillStyle = '#fbbf24';
-        ctx.fillRect(cx - 24, cy - 70, 8, 22);
-        ctx.fillRect(cx + 16, cy - 70, 8, 22);
-        ctx.fillRect(cx - 12, cy - 62, 24, 10);
+        ctx.fillRect(cx - 3, cy - 70, 6, 12);
 
-        // Menacing Crimson Eyes
-        ctx.fillStyle = '#ef4444';
-        ctx.fillRect(cx - 14, cy - 44, 9, 6);
-        ctx.fillRect(cx + 5, cy - 44, 9, 6);
-        ctx.fillStyle = '#fef08a';
-        ctx.fillRect(cx - 11, cy - 43, 3, 4);
-        ctx.fillRect(cx + 8, cy - 43, 3, 4);
+        // Ember greatsword
+        ctx.fillStyle = '#57534e';
+        ctx.fillRect(cx - 62, cy - 44, 8, 80);
+        ctx.fillStyle = '#f97316';
+        ctx.fillRect(cx - 60, cy - 40, 4, 60);
+        ctx.fillStyle = '#78716c';
+        ctx.fillRect(cx - 70, cy + 34, 24, 6);
 
-        // Dark magic orb / Scepter
-        ctx.fillStyle = '#b45309';
-        ctx.fillRect(cx + 42, cy - 60, 6, 85);
-        ctx.fillStyle = '#9333ea';
+        // Ash aura
+        ctx.fillStyle = 'rgba(249, 115, 22, 0.15)';
         ctx.beginPath();
-        ctx.arc(cx + 45, cy - 64, 12, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#f43f5e';
-        ctx.beginPath();
-        ctx.arc(cx + 45, cy - 64, 6, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Aura wisps
-        ctx.fillStyle = 'rgba(168, 85, 247, 0.2)';
-        ctx.beginPath();
-        ctx.arc(cx, cy, 68, 0, Math.PI * 2);
+        ctx.arc(cx, cy, 70, 0, Math.PI * 2);
         ctx.fill();
         break;
       }

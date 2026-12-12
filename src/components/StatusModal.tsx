@@ -24,7 +24,7 @@ export const StatusModal: React.FC<StatusModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-xs">
-      <div className="dq-frame max-w-lg w-full p-4 sm:p-6 bg-black text-stone-100">
+      <div className="retro-frame max-w-lg w-full p-4 sm:p-6 bg-black text-stone-100">
         {/* Header */}
         <div className="flex items-center justify-between border-b-2 border-stone-700 pb-3 mb-4">
           <div className="flex items-center gap-2">
@@ -107,7 +107,7 @@ export const StatusModal: React.FC<StatusModalProps> = ({
           <div className="flex justify-between items-center">
             <span className="text-stone-400">武器：</span>
             <span className={`font-semibold ${hero.hasLotoSword ? 'text-amber-300 flex items-center gap-1' : 'text-stone-200'}`}>
-              {hero.hasLotoSword ? '✨ 羅德之劍 (Erdrick Sword +15)' : hero.equippedWeapon}
+              {hero.hasLotoSword ? '✨ 星鑄之劍 (Starforged Blade +15)' : hero.equippedWeapon}
             </span>
           </div>
           <div className="flex justify-between items-center">
@@ -139,7 +139,7 @@ export const StatusModal: React.FC<StatusModalProps> = ({
             <div className="flex items-center justify-between p-2 bg-stone-800/80 rounded border border-stone-700">
               <div className="flex items-center gap-1.5">
                 <Feather className="w-3.5 h-3.5 text-sky-400" />
-                <span>奇美拉之翼 × {hero.wings}</span>
+                <span>歸巢羽毛 × {hero.wings}</span>
               </div>
               <button
                 disabled={hero.wings <= 0}

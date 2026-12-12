@@ -8,11 +8,11 @@ export const TILE_SIZE = 32;
  * 0: 草地 (Grass)
  * 1: 樹林 (Forest - Higher encounter rate)
  * 2: 高山 (Mountain - Impassable)
- * 3: 拉達托姆城 (Tantegel / Radatome Castle - King heals & saves)
- * 4: 龍王城 (Charlock Castle - Dragonlord Boss)
- * 5: 羅德之洞窟 (Cave of Erdrick / Loto - Erdrick's Sword)
+ * 3: 晨曦城 (Dawnhold Castle - King heals & saves)
+ * 4: 黑曜要塞 (Obsidian Keep - Ashen Tyrant Boss)
+ * 5: 星鑄洞窟 (Starforge Cave - Starforged Blade)
  * 6: 毒沼 (Poison Marsh - 2 HP damage per step)
- * 7: 道具鎮 (Radatome Town - Shop & Inn)
+ * 7: 道具鎮 (Maple Town - Shop & Inn)
  * 8: 水域 (Water - Impassable)
  */
 export const DEFAULT_MAP: number[][] = [
@@ -46,7 +46,7 @@ export const INITIAL_HERO = {
   fairyWaters: 0,
   hasLotoSword: false,
   hasLotoArmor: false,
-  equippedWeapon: '竹槍 (Bamboo Pole)',
+  equippedWeapon: '橡木棍 (Oak Staff)',
   equippedArmor: '布衣 (Clothes)',
   stepsCount: 0,
   monstersSlain: 0,
@@ -55,8 +55,8 @@ export const INITIAL_HERO = {
 export const MONSTERS: Monster[] = [
   {
     id: 'slime',
-    name: 'Slime',
-    nameZh: '史萊姆 (Slime)',
+    name: 'Mossling',
+    nameZh: '苔蘚石 (Mossling)',
     hp: 8,
     maxHp: 8,
     atk: 7,
@@ -65,12 +65,12 @@ export const MONSTERS: Monster[] = [
     gold: 4,
     color: '#38bdf8',
     sprite: 'slime',
-    description: '圓滾滾帶有笑臉的水滴狀魔物，亞雷夫加爾德最經典的新手怪物。',
+    description: '圓滾滾帶有笑臉的水滴狀魔物，晨星大陸最經典的新手怪物。',
   },
   {
     id: 'red_slime',
-    name: 'Red Slime',
-    nameZh: '史萊姆貝斯 (Red Slime)',
+    name: 'Emberling',
+    nameZh: '熔岩石 (Emberling)',
     hp: 14,
     maxHp: 14,
     atk: 10,
@@ -79,7 +79,7 @@ export const MONSTERS: Monster[] = [
     gold: 8,
     color: '#ef4444',
     sprite: 'red_slime',
-    description: '比普通史萊姆更強悍好戰的紅色變種。',
+    description: '身上裂縫透著岩漿光的熔岩變種，比苔蘚石更好戰。',
   },
   {
     id: 'skel',
@@ -93,7 +93,7 @@ export const MONSTERS: Monster[] = [
     gold: 18,
     color: '#e2e8f0',
     sprite: 'skel',
-    description: '手持殘破長劍的死者骨骸，受龍王邪氣操縱游蕩於原野。',
+    description: '手持殘破長劍的死者骨骸，受灰燼魔君邪氣操縱游蕩於原野。',
   },
   {
     id: 'knight',
@@ -126,8 +126,8 @@ export const MONSTERS: Monster[] = [
   },
   {
     id: 'boss',
-    name: 'Dragonlord',
-    nameZh: '龍王 (Dragonlord)',
+    name: 'Ashen Tyrant',
+    nameZh: '灰燼魔君 (Ashen Tyrant)',
     hp: 135,
     maxHp: 135,
     atk: 34,
@@ -138,15 +138,15 @@ export const MONSTERS: Monster[] = [
     sprite: 'boss',
     spellChance: 0.4,
     fireBreathChance: 0.35,
-    description: '奪走光之玉的萬惡魔王，居於南方的漆黑城堡。',
+    description: '奪走晨星寶珠的萬惡魔王，居於南方的漆黑城堡。',
   },
 ];
 
 export const SPELLS: Spell[] = [
   {
-    id: 'hoimi',
-    name: 'Heal',
-    nameZh: '荷伊米 (Heal)',
+    id: 'mend',
+    name: 'Mend',
+    nameZh: '癒光 (Mend)',
     mpCost: 3,
     requiredLv: 1,
     type: 'heal',
@@ -154,9 +154,9 @@ export const SPELLS: Spell[] = [
     description: '消耗 3 MP，借用神聖之光回復約 25~32 點 HP。',
   },
   {
-    id: 'gira',
-    name: 'Hurt',
-    nameZh: '吉拉 (Fire)',
+    id: 'ember',
+    name: 'Ember',
+    nameZh: '火花 (Ember)',
     mpCost: 4,
     requiredLv: 2,
     type: 'attack',
@@ -164,19 +164,19 @@ export const SPELLS: Spell[] = [
     description: '消耗 4 MP，召喚一團烈火灼燒敵方，造成約 16~24 點傷害。',
   },
   {
-    id: 'rula',
-    name: 'Return',
-    nameZh: '盧拉 (Return)',
+    id: 'recall',
+    name: 'Recall',
+    nameZh: '歸鄉 (Recall)',
     mpCost: 6,
     requiredLv: 4,
     type: 'utility',
     power: 0,
-    description: '消耗 6 MP，瞬間穿越空間返回拉達托姆城王座前。',
+    description: '消耗 6 MP，瞬間穿越空間返回晨曦城王座前。',
   },
   {
-    id: 'behoimi',
-    name: 'Healmore',
-    nameZh: '貝霍伊米 (Healmore)',
+    id: 'greatmend',
+    name: 'Greater Mend',
+    nameZh: '大癒光 (Greater Mend)',
     mpCost: 8,
     requiredLv: 6,
     type: 'heal',
@@ -184,9 +184,9 @@ export const SPELLS: Spell[] = [
     description: '消耗 8 MP，強效高級神聖咒文，大幅回復 75~90 點 HP。',
   },
   {
-    id: 'begirama',
-    name: 'Hurtmore',
-    nameZh: '貝基拉瑪 (Flame)',
+    id: 'inferno',
+    name: 'Inferno',
+    nameZh: '炎爆 (Inferno)',
     mpCost: 10,
     requiredLv: 8,
     type: 'attack',
@@ -205,9 +205,9 @@ export const SHOP_ITEMS: ShopItem[] = [
   },
   {
     id: 'wing',
-    name: '奇美拉之翼 (Chimaera Wing)',
+    name: '歸巢羽毛 (Homing Feather)',
     cost: 24,
-    description: '神奇的魔鳥之翼，在野外使用可立刻飛回拉達托姆城。',
+    description: '附有歸巢魔法的白鴿羽毛，在野外使用可立刻飛回晨曦城。',
     type: 'item',
   },
   {

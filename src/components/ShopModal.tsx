@@ -20,13 +20,13 @@ export const ShopModal: React.FC<ShopModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-xs">
-      <div className="dq-frame max-w-lg w-full p-4 sm:p-6 bg-black text-stone-100">
+      <div className="retro-frame max-w-lg w-full p-4 sm:p-6 bg-black text-stone-100">
         {/* Header */}
         <div className="flex items-center justify-between border-b-2 border-stone-700 pb-3 mb-3">
           <div className="flex items-center gap-2">
             <ShoppingBag className="w-5 h-5 text-amber-400" />
             <h2 className="text-base sm:text-lg font-bold text-amber-400">
-              拉達托姆鎮 · 道具與武器屋
+              楓葉鎮 · 道具與武器屋
             </h2>
           </div>
           <button

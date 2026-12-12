@@ -10,16 +10,25 @@ import { StatusModal } from './components/StatusModal';
 import { ShopModal } from './components/ShopModal';
 import { Sparkles, Trophy, Skull, RotateCcw, Volume2, Shield, Sword } from 'lucide-react';
 
-const STORAGE_KEY = 'dq1_tribute_save_v1';
+const STORAGE_KEY = 'morningstar_save_v1';
+const LEGACY_STORAGE_KEY = 'dq1_tribute_save_v1';
+
+// Older saves stored equipment names from the previous version of the game
+const migrateHeroNames = <T extends { equippedWeapon: string }>(h: T): T => {
+  let w = h.equippedWeapon;
+  if (w.includes('Erdrick') || w.includes('\u7f85\u5fb7')) w = '\u661f\u9444\u4e4b\u528d (Starforged Blade +15)';
+  else if (w.includes('Bamboo')) w = '\u6a61\u6728\u68cd (Oak Staff)';
+  return { ...h, equippedWeapon: w };
+};
 
 export default function App() {
   // Game states
   const [gameState, setGameState] = useState<GameState>('MAP');
   const [hero, setHero] = useState<HeroState>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const saved = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY);
       if (saved) {
-        return { ...INITIAL_HERO, ...JSON.parse(saved) };
+        return migrateHeroNames({ ...INITIAL_HERO, ...JSON.parse(saved) });
       }
     } catch {
       // fallback
@@ -29,8 +38,8 @@ export default function App() {
 
   const [currentEnemy, setCurrentEnemy] = useState<Monster | null>(null);
   const [messages, setMessages] = useState<string[]>([
-    '歡迎來到亞雷夫加爾德大陸。',
-    '前往南方魔王城，擊倒「龍王」拯救世界吧！',
+    '歡迎來到晨星大陸。',
+    '前往南方魔王城，擊倒「灰燼魔君」拯救世界吧！',
   ]);
 
   // Audio & Display preferences
@@ -104,7 +113,7 @@ export default function App() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(hero));
       soundEngine.playSelect();
-      appendMessage('📜 國王：「冒險之書已為你妥善記載！願羅德之神與你同在！」');
+      appendMessage('📜 國王：「冒險之書已為你妥善記載！願晨星之光與你同在！」');
     } catch {
       appendMessage('無法記錄冒險之書。');
     }
@@ -113,12 +122,13 @@ export default function App() {
   const handleResetGame = () => {
     if (window.confirm('確定要清除所有進度，重返最初的起點嗎？')) {
       localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
       setHero({ ...INITIAL_HERO });
       setGameState('MAP');
       setCurrentEnemy(null);
       setMessages([
         '冒險之書已被重置。',
-        '歡迎來到亞雷夫加爾德大陸。前往南方魔王城拯救世界吧！',
+        '歡迎來到晨星大陸。前往南方魔王城拯救世界吧！',
       ]);
       soundEngine.playSelect();
     }
@@ -189,9 +199,9 @@ export default function App() {
       } else if (currentHero.lv >= 2 && Math.random() < 0.6) {
         enemyIndex = 2; // 骷髏兵 (Skeleton)
       } else if (Math.random() < 0.4) {
-        enemyIndex = 1; // 史萊姆貝斯 (Red Slime)
+        enemyIndex = 1; // 熔岩石 (Emberling)
       } else {
-        enemyIndex = 0; // 史萊姆 (Slime)
+        enemyIndex = 0; // 苔蘚石 (Mossling)
       }
 
       startBattle(enemyIndex);
@@ -253,9 +263,9 @@ export default function App() {
 
     // Tile specific interactions
     if (tile === 3) {
-      // Radatome Castle
+      // Dawnhold Castle
       soundEngine.playHeal();
-      logMessage('來到【拉達托姆城】。國王為你回復所有 HP/MP 並保存冒險！');
+      logMessage('來到【晨曦城】。國王為你回復所有 HP/MP 並保存冒險！');
       setHero((prev) => ({
         ...prev,
         hp: prev.maxHp,
@@ -263,22 +273,22 @@ export default function App() {
       }));
       handleSaveGame();
     } else if (tile === 7) {
-      // Radatome Town Shop
+      // Maple Town Shop
       soundEngine.playConfirm();
-      logMessage('抵達【拉達托姆鎮】。商販們正向你兜售物資。');
+      logMessage('抵達【楓葉鎮】。商販們正向你兜售物資。');
       setIsShopOpen(true);
     } else if (tile === 5 && !updatedHero.hasLotoSword) {
-      // Cave of Erdrick
+      // Starforge Cave
       soundEngine.playTreasure();
-      logMessage('✨ 在洞窟深處發現了傳說中的【羅德之劍】！攻擊力大幅提升 +15！');
+      logMessage('✨ 在洞窟深處發現了傳說中的【星鑄之劍】！攻擊力大幅提升 +15！');
       setHero((prev) => ({
         ...prev,
         hasLotoSword: true,
         atk: prev.atk + 15,
-        equippedWeapon: '羅德之劍 (Erdrick Sword +15)',
+        equippedWeapon: '星鑄之劍 (Starforged Blade +15)',
       }));
     } else if (tile === 4) {
-      // Charlock Castle -> Dragonlord Boss Battle!
+      // Obsidian Keep -> Ashen Tyrant boss battle!
       startBattle(5);
     } else if (tile !== 6) {
       checkRandomEncounter(tile, updatedHero);
@@ -297,24 +307,24 @@ export default function App() {
         hp: prev.maxHp,
         mp: prev.maxMp,
       }));
-      logMessage('國王：「勇敢的戰士啊！願羅德之光庇佑著你！」(HP/MP 已全滿)');
+      logMessage('國王：「勇敢的戰士啊！願晨星之光庇佑著你！」(HP/MP 已全滿)');
     } else if (tile === 7) {
       setIsShopOpen(true);
     } else if (tile === 5) {
       if (hero.hasLotoSword) {
-        logMessage('洞窟石碑上刻著：「繼承羅德血脈之人，光之玉將驅散黑暗。」');
+        logMessage('洞窟石碑上刻著：「手持星鑄之劍之人，晨星寶珠將驅散黑暗。」');
       } else {
         soundEngine.playTreasure();
-        logMessage('✨ 在洞窟深處發現了傳說中的【羅德之劍】！攻擊力大幅提升 +15！');
+        logMessage('✨ 在洞窟深處發現了傳說中的【星鑄之劍】！攻擊力大幅提升 +15！');
         setHero((prev) => ({
           ...prev,
           hasLotoSword: true,
           atk: prev.atk + 15,
-          equippedWeapon: '羅德之劍 (Erdrick Sword +15)',
+          equippedWeapon: '星鑄之劍 (Starforged Blade +15)',
         }));
       }
     } else {
-      logMessage('腳下是一片荒野。繼續尋找羅德之劍與魔王城吧！');
+      logMessage('腳下是一片荒野。繼續尋找星鑄之劍與魔王城吧！');
     }
   }, [gameState, hero, logMessage]);
 
@@ -401,10 +411,10 @@ export default function App() {
       appendMessage(`🎉 等級提升至 Lv.${updated.lv}！各項能力全面提高！`);
 
       // Spell unlocks
-      if (updated.lv === 2) appendMessage('✨ 習得了火炎咒文【吉拉 (Fire)】！');
-      if (updated.lv === 4) appendMessage('✨ 習得了瞬間移動咒文【盧拉 (Return)】！');
-      if (updated.lv === 6) appendMessage('✨ 習得了強效回復咒文【貝霍伊米 (Healmore)】！');
-      if (updated.lv === 8) appendMessage('✨ 習得了究極劫火咒文【貝基拉瑪 (Flame)】！');
+      if (updated.lv === 2) appendMessage('✨ 習得了火炎咒文【火花 (Ember)】！');
+      if (updated.lv === 4) appendMessage('✨ 習得了瞬間移動咒文【歸鄉 (Recall)】！');
+      if (updated.lv === 6) appendMessage('✨ 習得了強效回復咒文【大癒光 (Greater Mend)】！');
+      if (updated.lv === 8) appendMessage('✨ 習得了究極劫火咒文【炎爆 (Inferno)】！');
     }
     return updated;
   }, [appendMessage]);
@@ -436,7 +446,7 @@ export default function App() {
         if (remainingHp <= 0) {
           soundEngine.playGameOver();
           setGameState('GAMEOVER');
-          appendMessage('💀 勇者倒下了... 亞雷夫加爾德籠罩在永恆的黑暗中。');
+          appendMessage('💀 勇者倒下了... 晨星大陸籠罩在永恆的黑暗中。');
         }
         return {
           ...prev,
@@ -454,7 +464,7 @@ export default function App() {
       if (currentEnemy.sprite === 'boss') {
         soundEngine.playVictory();
         setGameState('VICTORY');
-        logMessage('👑 龍王倒下了！和平再次回到了亞雷夫加爾德！<br>你成為了名垂青史的真正勇者！感謝遊玩！');
+        logMessage('👑 灰燼魔君倒下了！和平再次回到了晨星大陸！<br>你成為了名垂青史的真正勇者！感謝遊玩！');
         return;
       }
 
@@ -555,9 +565,9 @@ export default function App() {
       logMessage(`勇者詠唱了【${spell.nameZh}】！烈焰對敵方造成了 ${spellDmg} 點傷害！`);
 
       checkBattleStatus(updatedHp);
-    } else if (spell.type === 'utility' && spell.id === 'rula') {
-      // Teleport back to Radatome Castle
-      logMessage('勇者詠唱了【盧拉】！空間扭曲，瞬間返回拉達托姆城！');
+    } else if (spell.type === 'utility' && spell.id === 'recall') {
+      // Teleport back to Dawnhold Castle
+      logMessage('勇者詠唱了【歸鄉】！空間扭曲，瞬間返回晨曦城！');
       setHero((prev) => ({ ...prev, x: 1, y: 1 }));
       endBattle();
     }
@@ -592,14 +602,14 @@ export default function App() {
         x: 1,
         y: 1,
       }));
-      logMessage('拋出了【奇美拉之翼】！宛如插上雙翼，飛回了拉達托姆城！');
+      logMessage('拋出了【歸巢羽毛】！羽毛化作光芒，飛回了晨曦城！');
       setIsStatusOpen(false);
       if (gameState === 'BATTLE') {
         endBattle();
       }
     } else {
       soundEngine.playCancel();
-      appendMessage('背包裡沒有奇美拉之翼！');
+      appendMessage('背包裡沒有歸巢羽毛！');
     }
   };
 
@@ -608,7 +618,7 @@ export default function App() {
 
     if (currentEnemy.sprite === 'boss') {
       soundEngine.playCancel();
-      logMessage('面對魔王龍王，勇者無法逃跑！');
+      logMessage('面對魔君，勇者無法逃跑！');
       enemyTurn();
       return;
     }
@@ -683,7 +693,7 @@ export default function App() {
       {/* Main Game Frame */}
       <main className="w-full max-w-lg px-2 sm:px-4 py-2 flex flex-col items-center">
         {/* Retro Status Bar Window */}
-        <div className="w-full dq-frame px-3 py-2 mb-2 flex items-center justify-between text-xs sm:text-sm font-bold bg-black">
+        <div className="w-full retro-frame px-3 py-2 mb-2 flex items-center justify-between text-xs sm:text-sm font-bold bg-black">
           <div className="flex items-center gap-1.5 text-amber-400">
             <span>勇者</span>
             <span className="font-mono">Lv.{hero.lv}</span>
@@ -708,7 +718,7 @@ export default function App() {
         </div>
 
         {/* Game Canvas Container */}
-        <div className={`relative dq-frame p-1 bg-black overflow-hidden ${isHeroDamageFlash ? 'flash-animation' : ''} ${isEnemyShaking ? 'shake-animation' : ''}`}>
+        <div className={`relative retro-frame p-1 bg-black overflow-hidden ${isHeroDamageFlash ? 'flash-animation' : ''} ${isEnemyShaking ? 'shake-animation' : ''}`}>
           <canvas
             ref={canvasRef}
             width={480}
@@ -730,7 +740,7 @@ export default function App() {
         {/* Narrative Dialog Box */}
         <div
           ref={msgBoxRef}
-          className="w-full dq-frame p-3 my-2 h-24 overflow-y-auto text-xs sm:text-sm leading-relaxed bg-black text-stone-100"
+          className="w-full retro-frame p-3 my-2 h-24 overflow-y-auto text-xs sm:text-sm leading-relaxed bg-black text-stone-100"
         >
           {messages.map((msg, i) => (
             <div key={i} className="mb-1" dangerouslySetInnerHTML={{ __html: msg }} />
@@ -746,7 +756,7 @@ export default function App() {
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     onClick={heroAttack}
-                    className="dq-frame py-2.5 px-3 flex items-center justify-center gap-1.5 font-bold text-sm bg-black hover:bg-stone-800 active:bg-stone-700 cursor-pointer text-white"
+                    className="retro-frame py-2.5 px-3 flex items-center justify-center gap-1.5 font-bold text-sm bg-black hover:bg-stone-800 active:bg-stone-700 cursor-pointer text-white"
                   >
                     <span>⚔️ 攻擊</span>
                     <span className="text-[10px] text-stone-400">(Fight: 1)</span>
@@ -757,7 +767,7 @@ export default function App() {
                       soundEngine.playCursor();
                       setIsSpellMenuOpen(true);
                     }}
-                    className="dq-frame py-2.5 px-3 flex items-center justify-center gap-1.5 font-bold text-sm bg-black hover:bg-stone-800 active:bg-stone-700 cursor-pointer text-white"
+                    className="retro-frame py-2.5 px-3 flex items-center justify-center gap-1.5 font-bold text-sm bg-black hover:bg-stone-800 active:bg-stone-700 cursor-pointer text-white"
                   >
                     <span>✨ 咒文</span>
                     <span className="text-[10px] text-stone-400">(Spell: 2)</span>
@@ -765,7 +775,7 @@ export default function App() {
 
                   <button
                     onClick={heroUseHerb}
-                    className="dq-frame py-2.5 px-3 flex items-center justify-center gap-1.5 font-bold text-sm bg-black hover:bg-stone-800 active:bg-stone-700 cursor-pointer text-white"
+                    className="retro-frame py-2.5 px-3 flex items-center justify-center gap-1.5 font-bold text-sm bg-black hover:bg-stone-800 active:bg-stone-700 cursor-pointer text-white"
                   >
                     <span>🧪 藥草 ({hero.herbs})</span>
                     <span className="text-[10px] text-stone-400">(3)</span>
@@ -773,7 +783,7 @@ export default function App() {
 
                   <button
                     onClick={heroRun}
-                    className="dq-frame py-2.5 px-3 flex items-center justify-center gap-1.5 font-bold text-sm bg-black hover:bg-stone-800 active:bg-stone-700 cursor-pointer text-white"
+                    className="retro-frame py-2.5 px-3 flex items-center justify-center gap-1.5 font-bold text-sm bg-black hover:bg-stone-800 active:bg-stone-700 cursor-pointer text-white"
                   >
                     <span>💨 逃跑</span>
                     <span className="text-[10px] text-stone-400">(Run: 4)</span>
@@ -788,7 +798,7 @@ export default function App() {
                         key={spell.id}
                         disabled={hero.mp < spell.mpCost}
                         onClick={() => castSpell(spell)}
-                        className="dq-frame py-2 px-2 flex flex-col items-start bg-black hover:bg-stone-800 active:bg-stone-700 disabled:opacity-40 cursor-pointer text-white text-xs"
+                        className="retro-frame py-2 px-2 flex flex-col items-start bg-black hover:bg-stone-800 active:bg-stone-700 disabled:opacity-40 cursor-pointer text-white text-xs"
                       >
                         <div className="font-bold text-stone-100 flex items-center justify-between w-full">
                           <span>{spell.nameZh}</span>
@@ -803,7 +813,7 @@ export default function App() {
                       soundEngine.playCursor();
                       setIsSpellMenuOpen(false);
                     }}
-                    className="w-full dq-frame py-1.5 text-center font-bold text-xs bg-stone-900 hover:bg-stone-800 cursor-pointer"
+                    className="w-full retro-frame py-1.5 text-center font-bold text-xs bg-stone-900 hover:bg-stone-800 cursor-pointer"
                   >
                     ◀ 返回戰鬥指令
                   </button>
@@ -812,12 +822,12 @@ export default function App() {
             </div>
           ) : gameState === 'GAMEOVER' ? (
             /* Game Over Screen Controls */
-            <div className="dq-frame p-4 text-center bg-black space-y-3">
+            <div className="retro-frame p-4 text-center bg-black space-y-3">
               <div className="text-red-500 font-bold text-base flex items-center justify-center gap-2">
                 <Skull className="w-5 h-5" /> 勇者倒下了
               </div>
               <p className="text-xs text-stone-400">
-                國王：「勇者啊！亞雷夫加爾德的黎明尚未到來，請重新站起來！」
+                國王：「勇者啊！晨星大陸的黎明尚未到來，請重新站起來！」
               </p>
               <div className="flex gap-2 justify-center">
                 <button
@@ -833,7 +843,7 @@ export default function App() {
                       gold: Math.floor(prev.gold / 2),
                     }));
                     setGameState('MAP');
-                    logMessage('國王以神聖祝福使你甦醒於拉達托姆城！失去了半數金幣。');
+                    logMessage('國王以神聖祝福使你甦醒於晨曦城！失去了半數金幣。');
                   }}
                   className="px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs rounded border border-amber-300 cursor-pointer"
                 >
@@ -849,12 +859,12 @@ export default function App() {
             </div>
           ) : gameState === 'VICTORY' ? (
             /* Victory Screen Controls */
-            <div className="dq-frame-gold p-4 text-center bg-black space-y-3">
+            <div className="retro-frame-gold p-4 text-center bg-black space-y-3">
               <div className="text-amber-400 font-bold text-base flex items-center justify-center gap-2">
-                <Trophy className="w-5 h-5" /> 亞雷夫加爾德的救世主
+                <Trophy className="w-5 h-5" /> 晨星大陸的救世主
               </div>
               <p className="text-xs text-stone-300 leading-relaxed">
-                光之玉的光芒驅散了深邃的黑暗，魔王龍王灰飛煙滅！
+                晨星寶珠的光芒驅散了深邃的黑暗，魔君灰飛煙滅！
                 國王與萬民歡呼你的名字，傳說中的大勇者！
               </p>
               <button
@@ -882,7 +892,7 @@ export default function App() {
 
       {/* Footer information */}
       <footer className="w-full text-center py-2 text-[11px] text-stone-500 select-none">
-        致敬 1986 年經典 RPG 始祖《勇者鬥惡龍 I》· Alefgard 冒險復刻版
+        原創 8-bit 復古 RPG《晨星勇者傳》· 晨星大陸冒險
       </footer>
 
       {/* Modals */}

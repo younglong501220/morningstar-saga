@@ -33,10 +33,10 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
       {/* Zone 1: Single text wordmark */}
       <div className="flex items-center gap-2">
         <span className="text-amber-400 font-bold tracking-wider text-base sm:text-lg select-none">
-          DRAGON QUEST I
+          MORNINGSTAR SAGA
         </span>
         <span className="text-stone-400 text-xs hidden sm:inline">
-          復刻致敬版
+          原創 8-bit RPG
         </span>
       </div>
 

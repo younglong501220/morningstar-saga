@@ -11,13 +11,13 @@ export const GameGuideModal: React.FC<GameGuideModalProps> = ({ isOpen, onClose 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-xs">
-      <div className="dq-frame max-w-xl w-full max-h-[85vh] flex flex-col p-4 sm:p-6 bg-black text-stone-100">
+      <div className="retro-frame max-w-xl w-full max-h-[85vh] flex flex-col p-4 sm:p-6 bg-black text-stone-100">
         {/* Header */}
         <div className="flex items-center justify-between border-b-2 border-stone-700 pb-3 mb-4">
           <div className="flex items-center gap-2">
             <Trophy className="w-5 h-5 text-amber-400" />
             <h2 className="text-base sm:text-lg font-bold text-amber-400">
-              亞雷夫加爾德冒險指南與通關秘笈
+              晨星大陸冒險指南與通關秘笈
             </h2>
           </div>
           <button
@@ -67,15 +67,15 @@ export const GameGuideModal: React.FC<GameGuideModalProps> = ({ isOpen, onClose 
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div className="p-2.5 bg-stone-900 border border-stone-700 rounded">
-                <div className="text-sky-400 font-bold mb-1">🏰 拉達托姆城 (Tantegel)</div>
+                <div className="text-sky-400 font-bold mb-1">🏰 晨曦城 (Dawnhold)</div>
                 <div className="text-stone-400 text-[11px]">
                   勇者的啟程點。覲見羅里克國王可免費回復所有 HP/MP，並妥善記錄冒險之書。
                 </div>
               </div>
               <div className="p-2.5 bg-stone-900 border border-stone-700 rounded">
-                <div className="text-amber-400 font-bold mb-1">🗡️ 羅德之洞窟 (Cave of Erdrick)</div>
+                <div className="text-amber-400 font-bold mb-1">🗡️ 星鑄洞窟 (Starforge Cave)</div>
                 <div className="text-stone-400 text-[11px]">
-                  位於大陸東北方深處。勇者踏入可獲得傳奇神兵<strong className="text-amber-300">「羅德之劍」</strong>，攻擊力大幅提升 +15！
+                  位於大陸東北方深處。勇者踏入可獲得傳奇神兵<strong className="text-amber-300">「星鑄之劍」</strong>，攻擊力大幅提升 +15！
                 </div>
               </div>
               <div className="p-2.5 bg-stone-900 border border-stone-700 rounded">
@@ -85,9 +85,9 @@ export const GameGuideModal: React.FC<GameGuideModalProps> = ({ isOpen, onClose 
                 </div>
               </div>
               <div className="p-2.5 bg-stone-900 border border-stone-700 rounded">
-                <div className="text-purple-400 font-bold mb-1">🐉 龍王魔城 (Charlock Castle)</div>
+                <div className="text-purple-400 font-bold mb-1">🐉 黑曜要塞 (Obsidian Keep)</div>
                 <div className="text-stone-400 text-[11px]">
-                  位於南方深淵的終極要塞，周遭有毒沼環繞。踏入即觸發魔王「龍王」死鬥！
+                  位於南方深淵的終極要塞，周遭有毒沼環繞。踏入即觸發魔王「灰燼魔君」死鬥！
                 </div>
               </div>
             </div>
@@ -102,35 +102,35 @@ export const GameGuideModal: React.FC<GameGuideModalProps> = ({ isOpen, onClose 
             <div className="space-y-1.5">
               <div className="flex justify-between items-center p-2 bg-stone-900 border border-stone-800 rounded">
                 <div>
-                  <span className="text-emerald-400 font-bold">荷伊米 (Hoimi / Heal)</span>
+                  <span className="text-emerald-400 font-bold">癒光 (Mend)</span>
                   <span className="text-stone-400 text-[11px] ml-2">消費 3 MP</span>
                 </div>
                 <span className="text-stone-300 text-xs">回復約 25~32 點 HP</span>
               </div>
               <div className="flex justify-between items-center p-2 bg-stone-900 border border-stone-800 rounded">
                 <div>
-                  <span className="text-red-400 font-bold">吉拉 (Gira / Hurt)</span>
+                  <span className="text-red-400 font-bold">火花 (Ember)</span>
                   <span className="text-stone-400 text-[11px] ml-2">消費 4 MP</span>
                 </div>
                 <span className="text-stone-300 text-xs">火焰魔法造成 16~24 點傷害</span>
               </div>
               <div className="flex justify-between items-center p-2 bg-stone-900 border border-stone-800 rounded">
                 <div>
-                  <span className="text-sky-400 font-bold">盧拉 (Return)</span>
+                  <span className="text-sky-400 font-bold">歸鄉 (Recall)</span>
                   <span className="text-stone-400 text-[11px] ml-2">Lv.4 習得 / 6 MP</span>
                 </div>
-                <span className="text-stone-300 text-xs">穿越空間瞬間返回拉達托姆城</span>
+                <span className="text-stone-300 text-xs">穿越空間瞬間返回晨曦城</span>
               </div>
               <div className="flex justify-between items-center p-2 bg-stone-900 border border-stone-800 rounded">
                 <div>
-                  <span className="text-emerald-300 font-bold">貝霍伊米 (Behoimi)</span>
+                  <span className="text-emerald-300 font-bold">大癒光 (Greater Mend)</span>
                   <span className="text-stone-400 text-[11px] ml-2">Lv.6 習得 / 8 MP</span>
                 </div>
                 <span className="text-stone-300 text-xs">強效高級神聖之光回復 80 HP</span>
               </div>
               <div className="flex justify-between items-center p-2 bg-stone-900 border border-stone-800 rounded">
                 <div>
-                  <span className="text-amber-400 font-bold">貝基拉瑪 (Begirama)</span>
+                  <span className="text-amber-400 font-bold">炎爆 (Inferno)</span>
                   <span className="text-stone-400 text-[11px] ml-2">Lv.8 習得 / 10 MP</span>
                 </div>
                 <span className="text-stone-300 text-xs">轟天烈焰狂轟 50~65 點極致傷害</span>
@@ -146,16 +146,16 @@ export const GameGuideModal: React.FC<GameGuideModalProps> = ({ isOpen, onClose 
             </h3>
             <ol className="list-decimal list-inside space-y-1.5 text-stone-200 text-xs sm:text-sm">
               <li>
-                在拉達托姆城周圍森林打「史萊姆」與「骷髏兵」升到 <strong className="text-amber-300">Lv.3 ~ Lv.4</strong>，隨時回城滿血滿魔。
+                在晨曦城周圍森林打「苔蘚石」與「骷髏兵」升到 <strong className="text-amber-300">Lv.3 ~ Lv.4</strong>，隨時回城滿血滿魔。
               </li>
               <li>
-                沿著上方道路前往東北角【羅德之洞窟】取得神器<strong className="text-amber-300">「羅德之劍」</strong>。
+                沿著上方道路前往東北角【星鑄洞窟】取得神器<strong className="text-amber-300">「星鑄之劍」</strong>。
               </li>
               <li>
                 前往城旁道具鎮購買【鐵鎧甲】強化防禦，並備妥若干【藥草】。
               </li>
               <li>
-                回城補滿血魔後，直搗南方【龍王城】，善用「吉拉」與「荷伊米」即可順利擊潰龍王拯救世界！
+                回城補滿血魔後，直搗南方【黑曜要塞】，善用「火花」與「癒光」即可順利擊潰灰燼魔君拯救世界！
               </li>
             </ol>
           </div>

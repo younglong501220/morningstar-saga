@@ -1,6 +1,6 @@
 /**
- * 8-Bit Web Audio Synthesizer for Dragon Quest 1 Tribute
- * Generates authentic NES/Famicom chiptune sound effects and melodies using Web Audio API.
+ * 8-Bit Web Audio Synthesizer for Morningstar Saga
+ * Generates retro chiptune sound effects and melodies using Web Audio API.
  */
 
 class SoundEngine {
@@ -202,16 +202,16 @@ class SoundEngine {
   }
 
   public playLevelUp() {
-    // Iconic Dragon Quest Level-Up Fanfare: G4, G4, G4, C5, D5, E5, F5, G5!
+    // Original level-up jingle: a rising arpeggio that settles on a bright chord
     const notes = [
-      { f: 392.00, d: 0.12, t: 0.00 },
-      { f: 392.00, d: 0.12, t: 0.14 },
-      { f: 392.00, d: 0.12, t: 0.28 },
-      { f: 523.25, d: 0.35, t: 0.42 },
-      { f: 587.33, d: 0.12, t: 0.80 },
-      { f: 659.25, d: 0.12, t: 0.94 },
-      { f: 698.46, d: 0.12, t: 1.08 },
-      { f: 783.99, d: 0.50, t: 1.22 }
+      { f: 329.63, d: 0.10, t: 0.00 },
+      { f: 440.00, d: 0.10, t: 0.10 },
+      { f: 554.37, d: 0.10, t: 0.20 },
+      { f: 493.88, d: 0.10, t: 0.32 },
+      { f: 659.25, d: 0.16, t: 0.44 },
+      { f: 587.33, d: 0.10, t: 0.64 },
+      { f: 739.99, d: 0.10, t: 0.76 },
+      { f: 880.00, d: 0.55, t: 0.90 }
     ];
     notes.forEach(n => {
       this.playTone(n.f, n.d, 'square', n.t, 0.8);
@@ -262,7 +262,7 @@ class SoundEngine {
     this.initCtx();
 
     if (track === 'overworld') {
-      // 8-measure gentle Alefgard melody
+      // 8-measure gentle overworld melody
       const melody = [
         { f: 261.63, d: 0.2 }, { f: 329.63, d: 0.2 }, { f: 392.00, d: 0.3 }, { f: 329.63, d: 0.2 },
         { f: 349.23, d: 0.2 }, { f: 440.00, d: 0.2 }, { f: 392.00, d: 0.4 }, { f: 0, d: 0.1 },
