@@ -29,7 +29,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
   onToggleCrt,
 }) => {
   return (
-    <header className="w-full max-w-4xl flex items-center justify-between px-3 sm:px-6 py-3 border-b border-stone-800 bg-black/80 backdrop-blur-sm z-30">
+    <header className="w-full max-w-4xl flex flex-wrap gap-y-2 items-center justify-between px-3 sm:px-6 py-3 border-b border-stone-800 bg-black/80 backdrop-blur-sm z-30">
       {/* Zone 1: Single text wordmark */}
       <div className="flex items-center gap-2">
         <span className="text-amber-400 font-bold tracking-wider text-base sm:text-lg select-none">
@@ -71,7 +71,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
       </nav>
 
       {/* Zone 3: Control Actions */}
-      <div className="flex items-center gap-1 sm:gap-2">
+      <div className="flex flex-wrap justify-end items-center gap-1 sm:gap-2">
         <button
           onClick={onToggleCrt}
           className={`p-1.5 sm:px-2 sm:py-1.5 rounded text-xs flex items-center gap-1 border transition-colors cursor-pointer ${
