@@ -1,6 +1,0 @@
-{
-  "name": "晨星勇者傳 (Morningstar Saga)",
-  "description": "原創 8-bit 復古風回合制 RPG《晨星勇者傳》。探索晨星大陸、指令式戰鬥、升級學咒文，取回星鑄之劍，打倒黑曜要塞的灰燼魔君。",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
